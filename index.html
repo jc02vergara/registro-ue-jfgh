@@ -39,6 +39,15 @@
   button:hover{background:var(--rojo-2)}
   button:disabled{opacity:.55;cursor:not-allowed}
   button.sec{background:transparent;color:var(--rojo);border:1px solid var(--rojo)}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:g .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  .spin.dark{border-color:rgba(158,27,30,.25);border-top-color:var(--rojo)}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .cargando{display:none;margin-top:16px;padding:12px 14px;border-radius:6px;background:#F3EFE7;color:var(--gris)}
+  .cargando .bar{height:4px;border-radius:2px;background:#E5DED1;overflow:hidden;margin-top:8px}
+  .cargando .bar i{display:block;height:100%;width:40%;background:var(--rojo);animation:b 1s ease-in-out infinite}
+  @keyframes b{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+  .aviso{margin-top:14px;background:#FFF4E5;border-left:5px solid #D9822B;padding:12px 14px;border-radius:6px;font-size:.95rem}
+  button.mini{margin-top:16px;padding:8px 14px;font-size:.92rem}
   .alumno{display:none;margin-top:16px;border-left:5px solid var(--oro);background:#FFFBEA;padding:12px 14px;border-radius:6px}
   .alumno b{display:block;font-size:1.1rem}
   .alumno span{color:var(--gris)}
@@ -76,11 +85,14 @@
       <input id="cedula" inputmode="text" autocomplete="off" maxlength="13" placeholder="Ej.: 0912345678">
       <button id="btnBuscar" type="button">Buscar</button>
     </div>
+    <div class="cargando" id="cargando" role="status" aria-live="polite"><span class="spin dark"></span>Buscando estudiante…<div class="bar"><i></i></div></div>
     <div class="msg" id="msgBuscar" role="status"></div>
+    <div class="aviso" id="avisoManual" style="display:none"><b>¿No aparece su estudiante?</b> Acérquese a la secretaría de la Unidad Educativa con la cédula del estudiante para realizar el registro de forma manual.</div>
     <div class="alumno" id="alumno">
       <b id="alNombre"></b>
       <span id="alCurso"></span>
     </div>
+    <button type="button" class="sec mini" id="btnNoEncuentro">No encuentro a mi estudiante</button>
   </section>
 
   <form class="card" id="formDatos" novalidate>
@@ -152,6 +164,7 @@ const SUPABASE_KEY = "sb_publishable_1lQZJApoffx29TraxHzswQ_7_8RWUOu";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
+$("btnNoEncuentro").addEventListener("click", () => { $("avisoManual").style.display = "block"; $("avisoManual").scrollIntoView({behavior:"smooth",block:"center"}); });
 let cedulaActual = null, alumnoActual = null;
 
 function msg(el, text, tipo){ el.textContent = text || ""; el.className = "msg " + (tipo || ""); }
@@ -160,13 +173,23 @@ function limpiaCedula(v){ return v.toUpperCase().replace(/[^0-9A-Z]/g, ""); }
 async function buscar(){
   const ced = limpiaCedula($("cedula").value);
   $("cedula").value = ced;
-  $("alumno").style.display = "none"; $("formDatos").style.display = "none";
+  $("alumno").style.display = "none"; $("formDatos").style.display = "none"; $("avisoManual").style.display = "none";
   if (ced.length < 10){ msg($("msgBuscar"), "Ingrese una cédula válida (10 dígitos).", "err"); return; }
-  $("btnBuscar").disabled = true; msg($("msgBuscar"), "Buscando…");
-  const { data, error } = await sb.rpc("ue_buscar_estudiante", { p_cedula: ced });
-  $("btnBuscar").disabled = false;
+  const btn = $("btnBuscar");
+  btn.disabled = true; $("cedula").disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Buscando';
+  msg($("msgBuscar"), ""); $("cargando").style.display = "block";
+  let data, error;
+  try { ({ data, error } = await sb.rpc("ue_buscar_estudiante", { p_cedula: ced })); }
+  catch (e) { error = e; }
+  btn.disabled = false; $("cedula").disabled = false; btn.textContent = "Buscar";
+  $("cargando").style.display = "none";
   if (error){ msg($("msgBuscar"), "No se pudo conectar. Intente nuevamente.", "err"); return; }
-  if (!data || !data.length){ msg($("msgBuscar"), "No se encontró un estudiante con esa cédula. Verifique el número o acérquese a secretaría.", "err"); return; }
+  if (!data || !data.length){
+    msg($("msgBuscar"), "No se encontró un estudiante con esa cédula. Verifique el número.", "err");
+    $("avisoManual").style.display = "block";
+    return;
+  }
   const a = data[0];
   cedulaActual = ced; alumnoActual = a;
   msg($("msgBuscar"), "");
@@ -211,13 +234,13 @@ $("formDatos").addEventListener("submit", async e => {
   }
   if (!/^0\d{8,9}$/.test(f.tel)) return msg($("msgForm"), "Teléfono inválido. Use 10 dígitos, ej.: 0991234567.", "err");
 
-  $("btnEnviar").disabled = true; msg($("msgForm"), "Enviando…");
+  $("btnEnviar").disabled = true; $("btnEnviar").innerHTML = '<span class="spin"></span>Enviando'; msg($("msgForm"), "");
   const { error } = await sb.rpc("ue_registrar_datos", {
     p_cedula: cedulaActual, p_fecha_nacimiento: f.fnac, p_domicilio: f.dom,
     p_padre: f.padre, p_madre: f.madre, p_telefono: f.tel,
     p_rep_tipo: rep, p_rep_nombre: repNombre, p_rep_parentesco: repPar
   });
-  $("btnEnviar").disabled = false;
+  $("btnEnviar").disabled = false; $("btnEnviar").textContent = "Enviar datos";
   if (error){ msg($("msgForm"), "No se pudo guardar: " + (error.message || "error de conexión") + ".", "err"); return; }
   $("paso1").style.display = "none"; $("formDatos").style.display = "none";
   $("finTxt").textContent = `Se guardaron los datos de ${alumnoActual.nombres} (${alumnoActual.curso}). Gracias.`;
@@ -228,7 +251,7 @@ $("formDatos").addEventListener("submit", async e => {
 function reiniciar(){
   cedulaActual = null; alumnoActual = null;
   $("fin").style.display = "none"; $("formDatos").style.display = "none"; $("alumno").style.display = "none";
-  $("paso1").style.display = "block"; $("cedula").value = ""; msg($("msgBuscar"), ""); $("cedula").focus();
+  $("paso1").style.display = "block"; $("cedula").value = ""; msg($("msgBuscar"), ""); $("avisoManual").style.display = "none"; $("cedula").focus();
 }
 $("btnCancelar").addEventListener("click", reiniciar);
 $("btnOtro").addEventListener("click", reiniciar);
