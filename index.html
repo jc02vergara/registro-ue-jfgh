@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualización de datos 2026-2027 · UE Jacinto Francisco González Huacón</title>
+<meta name="description" content="Formulario de actualización de datos de estudiantes. Unidad Educativa Jacinto Francisco González Huacón, Las Mercedes, Isidro Ayora, Guayas. AMIE 09H05205.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#9E1B1E; --rojo-2:#7c1416; --oro:#F2C300; --verde:#3F6B2A;
+    --papel:#F6F2EA; --tinta:#1F1B16; --gris:#6B645A; --borde:#DDD5C7; --blanco:#fff;
+    --ok:#2E6B2F; --err:#B3261E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+  .franja{height:6px;background:linear-gradient(90deg,var(--rojo) 0 70%,var(--oro) 70% 85%,var(--blanco) 85% 100%)}
+  header{max-width:760px;margin:0 auto;padding:28px 20px 8px;display:flex;gap:18px;align-items:center}
+  header img{width:92px;height:auto;flex:none;mix-blend-mode:multiply}
+  header .t small{display:block;letter-spacing:.12em;font-weight:700;color:var(--gris);font-size:.78rem}
+  header h1{font-family:Merriweather,Georgia,serif;font-size:1.35rem;line-height:1.25;margin:2px 0 4px;color:var(--rojo)}
+  header p{margin:0;color:var(--gris);font-size:.9rem}
+  main{max-width:760px;margin:0 auto;padding:12px 20px 60px}
+  .card{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;padding:22px;margin-top:16px}
+  h2{font-size:1.05rem;margin:0 0 4px}
+  .muted{color:var(--gris);font-size:.92rem;margin:0 0 14px}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  label .opt{font-weight:400;color:var(--gris)}
+  input,textarea,select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--borde);border-radius:8px;background:#fff;color:var(--tinta)}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:3px solid rgba(242,195,0,.45);border-color:var(--rojo)}
+  .row{display:flex;gap:10px}
+  .row input{flex:1}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:560px){.grid{grid-template-columns:1fr} header{align-items:flex-start} header img{width:70px}}
+  button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--rojo);color:#fff}
+  button:hover{background:var(--rojo-2)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  button.sec{background:transparent;color:var(--rojo);border:1px solid var(--rojo)}
+  .alumno{display:none;margin-top:16px;border-left:5px solid var(--oro);background:#FFFBEA;padding:12px 14px;border-radius:6px}
+  .alumno b{display:block;font-size:1.1rem}
+  .alumno span{color:var(--gris)}
+  .msg{margin-top:12px;font-size:.95rem}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .radios label{margin:0;font-weight:600;display:flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:8px;padding:9px 14px;cursor:pointer}
+  .radios input{width:auto;accent-color:var(--rojo)}
+  .radios label:has(input:checked){border-color:var(--rojo);background:#FBEDED}
+  .nota{background:#F1F5EC;border-left:5px solid var(--verde);padding:10px 14px;border-radius:6px;font-size:.92rem;margin:12px 0 0}
+  #otroBox{display:none}
+  #formDatos{display:none}
+  .fin{display:none;text-align:center}
+  .fin .check{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;line-height:56px;margin:0 auto 10px}
+  footer{text-align:center;color:var(--gris);font-size:.82rem;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<header>
+  <img src="logo.png" alt="Escudo de la Unidad Educativa Jacinto Francisco González Huacón">
+  <div class="t">
+    <small>UNIDAD EDUCATIVA</small>
+    <h1>Jacinto Francisco González Huacón</h1>
+    <p>Cantón Isidro Ayora – Guayas – Ecuador · Código AMIE: 09H05205</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="paso1">
+    <h2>Actualización de datos del estudiante · Periodo 2026-2027</h2>
+    <p class="muted">Escriba el número de cédula del estudiante para comenzar.</p>
+    <label for="cedula">Cédula del estudiante</label>
+    <div class="row">
+      <input id="cedula" inputmode="text" autocomplete="off" maxlength="13" placeholder="Ej.: 0912345678">
+      <button id="btnBuscar" type="button">Buscar</button>
+    </div>
+    <div class="msg" id="msgBuscar" role="status"></div>
+    <div class="alumno" id="alumno">
+      <b id="alNombre"></b>
+      <span id="alCurso"></span>
+    </div>
+  </section>
+
+  <form class="card" id="formDatos" novalidate>
+    <h2>Datos del estudiante y su familia</h2>
+    <p class="muted" id="avisoPrevio"></p>
+
+    <label for="fnac">Fecha de nacimiento del estudiante</label>
+    <input type="date" id="fnac" required min="1990-01-01">
+
+    <label for="domicilio">Domicilio aproximado y referencia</label>
+    <textarea id="domicilio" required maxlength="500" placeholder="Ej.: Recinto Las Mercedes, junto a la iglesia, casa de caña color verde"></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="padre">Nombre del padre</label>
+        <input id="padre" maxlength="150" autocomplete="off">
+      </div>
+      <div>
+        <label for="madre">Nombre de la madre</label>
+        <input id="madre" maxlength="150" autocomplete="off">
+      </div>
+    </div>
+
+    <label>¿Quién es el representante legal?</label>
+    <div class="radios" role="radiogroup">
+      <label><input type="radio" name="rep" value="PADRE"> Padre</label>
+      <label><input type="radio" name="rep" value="MADRE"> Madre</label>
+      <label><input type="radio" name="rep" value="OTRO"> Otra persona</label>
+    </div>
+    <p class="nota"><b>En caso de representante:</b> si el representante legal del estudiante no es el padre ni la madre (por ejemplo abuelo, abuela, tío, tía o tutor), seleccione «Otra persona» y escriba su nombre completo y el parentesco.</p>
+
+    <div id="otroBox">
+      <div class="grid">
+        <div>
+          <label for="repNombre">Nombre completo del representante</label>
+          <input id="repNombre" maxlength="150" autocomplete="off">
+        </div>
+        <div>
+          <label for="repParentesco">Parentesco</label>
+          <input id="repParentesco" maxlength="60" list="parentescos" placeholder="Ej.: Abuela">
+          <datalist id="parentescos"><option>Abuelo</option><option>Abuela</option><option>Tío</option><option>Tía</option><option>Hermano</option><option>Hermana</option><option>Tutor legal</option></datalist>
+        </div>
+      </div>
+    </div>
+
+    <label for="telefono">Número telefónico del representante</label>
+    <input id="telefono" type="tel" inputmode="numeric" maxlength="10" required placeholder="Ej.: 0991234567">
+
+    <div class="msg" id="msgForm" role="alert"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" id="btnEnviar">Enviar datos</button>
+      <button type="button" class="sec" id="btnCancelar">Cambiar estudiante</button>
+    </div>
+  </form>
+
+  <section class="card fin" id="fin">
+    <div class="check">✓</div>
+    <h2>¡Datos registrados!</h2>
+    <p class="muted" id="finTxt"></p>
+    <button type="button" id="btnOtro">Registrar otro estudiante</button>
+  </section>
+</main>
+<footer>Los datos se usan únicamente para la gestión institucional de la Unidad Educativa.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ivfhbcvjngoresiihrsz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1lQZJApoffx29TraxHzswQ_7_8RWUOu";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+let cedulaActual = null, alumnoActual = null;
+
+function msg(el, text, tipo){ el.textContent = text || ""; el.className = "msg " + (tipo || ""); }
+function limpiaCedula(v){ return v.toUpperCase().replace(/[^0-9A-Z]/g, ""); }
+
+async function buscar(){
+  const ced = limpiaCedula($("cedula").value);
+  $("cedula").value = ced;
+  $("alumno").style.display = "none"; $("formDatos").style.display = "none";
+  if (ced.length < 10){ msg($("msgBuscar"), "Ingrese una cédula válida (10 dígitos).", "err"); return; }
+  $("btnBuscar").disabled = true; msg($("msgBuscar"), "Buscando…");
+  const { data, error } = await sb.rpc("ue_buscar_estudiante", { p_cedula: ced });
+  $("btnBuscar").disabled = false;
+  if (error){ msg($("msgBuscar"), "No se pudo conectar. Intente nuevamente.", "err"); return; }
+  if (!data || !data.length){ msg($("msgBuscar"), "No se encontró un estudiante con esa cédula. Verifique el número o acérquese a secretaría.", "err"); return; }
+  const a = data[0];
+  cedulaActual = ced; alumnoActual = a;
+  msg($("msgBuscar"), "");
+  $("alNombre").textContent = a.nombres;
+  $("alCurso").textContent = a.curso;
+  $("alumno").style.display = "block";
+  $("avisoPrevio").textContent = a.ya_registrado
+    ? "Este estudiante ya tiene datos registrados. Si envía de nuevo, se guardará la información más reciente."
+    : "Complete todos los campos y presione «Enviar datos».";
+  $("formDatos").reset(); $("otroBox").style.display = "none"; msg($("msgForm"), "");
+  $("fnac").max = new Date().toISOString().slice(0,10);
+  $("formDatos").style.display = "block";
+  $("fnac").focus();
+}
+
+$("btnBuscar").addEventListener("click", buscar);
+$("cedula").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); buscar(); }});
+
+document.querySelectorAll('input[name="rep"]').forEach(r => r.addEventListener("change", () => {
+  $("otroBox").style.display = r.value === "OTRO" && r.checked ? "block" : "none";
+}));
+$("telefono").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0,10); });
+
+$("formDatos").addEventListener("submit", async e => {
+  e.preventDefault();
+  const rep = document.querySelector('input[name="rep"]:checked')?.value;
+  const f = {
+    fnac: $("fnac").value, dom: $("domicilio").value.trim(),
+    padre: $("padre").value.trim(), madre: $("madre").value.trim(),
+    tel: $("telefono").value.trim()
+  };
+  let repNombre = "", repPar = "";
+  if (!f.fnac) return msg($("msgForm"), "Indique la fecha de nacimiento.", "err");
+  if (f.dom.length < 5) return msg($("msgForm"), "Escriba el domicilio y una referencia.", "err");
+  if (!rep) return msg($("msgForm"), "Seleccione quién es el representante legal.", "err");
+  if (rep === "PADRE"){ if (!f.padre) return msg($("msgForm"), "Escriba el nombre del padre (es el representante).", "err"); repNombre = f.padre; repPar = "PADRE"; }
+  if (rep === "MADRE"){ if (!f.madre) return msg($("msgForm"), "Escriba el nombre de la madre (es la representante).", "err"); repNombre = f.madre; repPar = "MADRE"; }
+  if (rep === "OTRO"){
+    repNombre = $("repNombre").value.trim(); repPar = $("repParentesco").value.trim();
+    if (repNombre.length < 3) return msg($("msgForm"), "Escriba el nombre completo del representante.", "err");
+    if (!repPar) return msg($("msgForm"), "Indique el parentesco del representante.", "err");
+  }
+  if (!/^0\d{8,9}$/.test(f.tel)) return msg($("msgForm"), "Teléfono inválido. Use 10 dígitos, ej.: 0991234567.", "err");
+
+  $("btnEnviar").disabled = true; msg($("msgForm"), "Enviando…");
+  const { error } = await sb.rpc("ue_registrar_datos", {
+    p_cedula: cedulaActual, p_fecha_nacimiento: f.fnac, p_domicilio: f.dom,
+    p_padre: f.padre, p_madre: f.madre, p_telefono: f.tel,
+    p_rep_tipo: rep, p_rep_nombre: repNombre, p_rep_parentesco: repPar
+  });
+  $("btnEnviar").disabled = false;
+  if (error){ msg($("msgForm"), "No se pudo guardar: " + (error.message || "error de conexión") + ".", "err"); return; }
+  $("paso1").style.display = "none"; $("formDatos").style.display = "none";
+  $("finTxt").textContent = `Se guardaron los datos de ${alumnoActual.nombres} (${alumnoActual.curso}). Gracias.`;
+  $("fin").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+function reiniciar(){
+  cedulaActual = null; alumnoActual = null;
+  $("fin").style.display = "none"; $("formDatos").style.display = "none"; $("alumno").style.display = "none";
+  $("paso1").style.display = "block"; $("cedula").value = ""; msg($("msgBuscar"), ""); $("cedula").focus();
+}
+$("btnCancelar").addEventListener("click", reiniciar);
+$("btnOtro").addEventListener("click", reiniciar);
+</script>
+</body>
+</html>
