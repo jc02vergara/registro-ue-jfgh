@@ -62,6 +62,19 @@
   #formDatos{display:none}
   .fin{display:none;text-align:center}
   .fin .check{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;line-height:56px;margin:0 auto 10px}
+  .acciones{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:480px){
+    main{padding:8px 12px 40px}
+    header{padding:20px 12px 4px}
+    .card{padding:18px 14px}
+    .row{flex-direction:column}
+    .row input,.row button{width:100%}
+    .radios{flex-direction:column}
+    .radios label{width:100%}
+    .acciones{flex-direction:column}
+    .acciones button,button.mini{width:100%}
+    input,textarea{font-size:16px}
+  }
   footer{text-align:center;color:var(--gris);font-size:.82rem;padding:0 20px 30px}
 </style>
 </head>
@@ -142,7 +155,7 @@
     <input id="telefono" type="tel" inputmode="numeric" maxlength="10" required placeholder="Ej.: 0991234567">
 
     <div class="msg" id="msgForm" role="alert"></div>
-    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+    <div class="acciones">
       <button type="submit" id="btnEnviar">Enviar datos</button>
       <button type="button" class="sec" id="btnCancelar">Cambiar estudiante</button>
     </div>
