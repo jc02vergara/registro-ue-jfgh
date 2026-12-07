@@ -210,7 +210,7 @@ async function buscar(){
   $("alCurso").textContent = a.curso;
   $("alumno").style.display = "block";
   $("avisoPrevio").textContent = a.ya_registrado
-    ? "Este estudiante ya tiene datos registrados. Si envía de nuevo, se guardará la información más reciente."
+    ? "Este estudiante ya tiene datos registrados. Si envía de nuevo, se actualizarán con la información nueva."
     : "Complete todos los campos y presione «Enviar datos».";
   $("formDatos").reset(); $("otroBox").style.display = "none"; msg($("msgForm"), "");
   $("fnac").max = new Date().toISOString().slice(0,10);
