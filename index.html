@@ -121,11 +121,11 @@
     <div class="grid">
       <div>
         <label for="padre">Nombre del padre</label>
-        <input id="padre" maxlength="150" autocomplete="off">
+        <input id="padre" maxlength="150" autocomplete="off" required placeholder="Nombres y apellidos">
       </div>
       <div>
         <label for="madre">Nombre de la madre</label>
-        <input id="madre" maxlength="150" autocomplete="off">
+        <input id="madre" maxlength="150" autocomplete="off" required placeholder="Nombres y apellidos">
       </div>
     </div>
 
@@ -141,11 +141,11 @@
       <div class="grid">
         <div>
           <label for="repNombre">Nombre completo del representante</label>
-          <input id="repNombre" maxlength="150" autocomplete="off">
+          <input id="repNombre" maxlength="150" autocomplete="off" required>
         </div>
         <div>
           <label for="repParentesco">Parentesco</label>
-          <input id="repParentesco" maxlength="60" list="parentescos" placeholder="Ej.: Abuela">
+          <input id="repParentesco" maxlength="60" list="parentescos" placeholder="Ej.: Abuela" required>
           <datalist id="parentescos"><option>Abuelo</option><option>Abuela</option><option>Tío</option><option>Tía</option><option>Hermano</option><option>Hermana</option><option>Tutor legal</option></datalist>
         </div>
       </div>
@@ -237,6 +237,8 @@ $("formDatos").addEventListener("submit", async e => {
   let repNombre = "", repPar = "";
   if (!f.fnac) return msg($("msgForm"), "Indique la fecha de nacimiento.", "err");
   if (f.dom.length < 5) return msg($("msgForm"), "Escriba el domicilio y una referencia.", "err");
+  if (f.padre.length < 3) { $("padre").focus(); return msg($("msgForm"), "Escriba el nombre del padre.", "err"); }
+  if (f.madre.length < 3) { $("madre").focus(); return msg($("msgForm"), "Escriba el nombre de la madre.", "err"); }
   if (!rep) return msg($("msgForm"), "Seleccione quién es el representante legal.", "err");
   if (rep === "PADRE"){ if (!f.padre) return msg($("msgForm"), "Escriba el nombre del padre (es el representante).", "err"); repNombre = f.padre; repPar = "PADRE"; }
   if (rep === "MADRE"){ if (!f.madre) return msg($("msgForm"), "Escriba el nombre de la madre (es la representante).", "err"); repNombre = f.madre; repPar = "MADRE"; }
