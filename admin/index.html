@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de registro · UE Jacinto Francisco González Huacón</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#9E1B1E; --rojo-2:#7c1416; --oro:#F2C300; --verde:#2E6B2F; --naranja:#C26A1A;
+    --papel:#F6F2EA; --tinta:#1F1B16; --gris:#6B645A; --borde:#DDD5C7; --blanco:#fff; --err:#B3261E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .franja{height:6px;background:linear-gradient(90deg,var(--rojo) 0 70%,var(--oro) 70% 85%,var(--blanco) 85% 100%)}
+  header{max-width:1280px;margin:0 auto;padding:18px 20px 6px;display:flex;gap:14px;align-items:center}
+  header img{width:64px;mix-blend-mode:multiply}
+  header .t{flex:1}
+  header small{display:block;letter-spacing:.12em;font-weight:700;color:var(--gris);font-size:.72rem}
+  header h1{font-family:Merriweather,Georgia,serif;font-size:1.15rem;margin:1px 0;color:var(--rojo)}
+  header p{margin:0;color:var(--gris);font-size:.85rem}
+  main{max-width:1280px;margin:0 auto;padding:8px 20px 50px}
+  .card{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;padding:18px}
+  h2{font-size:1.05rem;margin:0 0 10px}
+  label{display:block;font-weight:600;margin:12px 0 6px}
+  input,select{font:inherit;padding:9px 11px;border:1px solid var(--borde);border-radius:8px;background:#fff;color:var(--tinta)}
+  input:focus,select:focus{outline:3px solid rgba(242,195,0,.45);border-color:var(--rojo)}
+  button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--rojo);color:#fff}
+  button:hover{background:var(--rojo-2)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  button.sec{background:#fff;color:var(--rojo);border:1px solid var(--rojo)}
+  button.sec:hover{background:#FBEDED}
+  .msg{margin-top:10px;font-size:.92rem}.msg.err{color:var(--err)}
+  .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:g .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  .spin.dark{border-color:rgba(158,27,30,.25);border-top-color:var(--rojo)}
+  @keyframes g{to{transform:rotate(360deg)}}
+
+  #login{max-width:420px;margin:30px auto}
+  #login input{width:100%}
+  #app{display:none}
+
+  .barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+  .barra .grow{flex:1}
+  .usuario{color:var(--gris);font-size:.9rem}
+
+  .resumen{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:16px}
+  .global{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .global .cifras{display:flex;gap:18px;margin-top:10px}
+  .global .cifras b{display:block;font-size:1.4rem}
+  .global .cifras span{color:var(--gris);font-size:.85rem}
+  .cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
+  .curso{border:1px solid var(--borde);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;cursor:pointer;background:#fff;text-align:left;color:var(--tinta);font-weight:400}
+  .curso svg{flex:none}
+  .curso:hover{border-color:var(--rojo);background:#FFFBF5}
+  .curso.activo{border-color:var(--rojo);box-shadow:0 0 0 2px rgba(158,27,30,.25) inset}
+  .curso .n{font-weight:700;font-size:.9rem;line-height:1.2}
+  .curso .d{color:var(--gris);font-size:.8rem}
+  .curso .falta{color:var(--naranja);font-weight:700;font-size:.8rem}
+  .curso .ok{color:var(--verde);font-weight:700;font-size:.8rem}
+
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+  .filtros > div{display:flex;flex-direction:column}
+  .filtros label{margin:0 0 4px;font-size:.85rem}
+  .seg{display:inline-flex;border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+  .seg button{background:#fff;color:var(--tinta);border-radius:0;font-weight:600;padding:9px 13px}
+  .seg button+button{border-left:1px solid var(--borde)}
+  .seg button.on{background:var(--rojo);color:#fff}
+  .cuenta{color:var(--gris);font-size:.9rem;margin-left:auto}
+
+  .tabla{overflow:auto;border:1px solid var(--borde);border-radius:10px;background:#fff;max-height:70vh}
+  table{border-collapse:collapse;width:100%;min-width:1180px;font-size:.88rem}
+  th,td{padding:8px 10px;border-bottom:1px solid #EEE8DD;text-align:left;vertical-align:top}
+  th{position:sticky;top:0;background:#F3EFE7;font-weight:700;z-index:1;white-space:nowrap}
+  tr.pend td{background:#FFF8F0}
+  td.num{color:var(--gris);width:36px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;white-space:nowrap}
+  .b-ok{background:#E6F1E6;color:var(--verde)}
+  .b-pend{background:#FCE9D8;color:var(--naranja)}
+  .sub{color:var(--gris);font-size:.8rem}
+  .vacio{padding:30px;text-align:center;color:var(--gris)}
+
+  @media (max-width:820px){
+    .resumen{grid-template-columns:1fr}
+    header img{width:52px}
+  }
+  @media (max-width:480px){
+    main{padding:8px 12px 40px}
+    .filtros > div,.filtros select,.filtros input{width:100%}
+    .seg{width:100%}.seg button{flex:1}
+    .barra button{flex:1;white-space:nowrap;padding:9px 8px}
+    .cursos{grid-template-columns:1fr 1fr}
+    .curso{flex-direction:column;text-align:center;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<header>
+  <img src="../logo.png" alt="Escudo de la Unidad Educativa">
+  <div class="t">
+    <small>UNIDAD EDUCATIVA · PANEL DE ADMINISTRACIÓN</small>
+    <h1>Jacinto Francisco González Huacón</h1>
+    <p>Actualización de datos 2026-2027 · AMIE 09H05205</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="login">
+    <h2>Ingreso al panel</h2>
+    <form id="formLogin">
+      <label for="email">Correo</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <div style="margin-top:16px"><button id="btnLogin" type="submit">Ingresar</button></div>
+      <div class="msg" id="msgLogin" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="app">
+    <div class="barra">
+      <div class="grow usuario" id="usuario"></div>
+      <button class="sec" id="btnCsv" type="button">Descargar CSV</button>
+      <button class="sec" id="btnRefrescar" type="button">Actualizar</button>
+      <button class="sec" id="btnSalir" type="button">Salir</button>
+    </div>
+
+    <div class="resumen">
+      <div class="card global">
+        <h2>Cumplimiento general</h2>
+        <div id="donaGlobal"></div>
+        <div class="cifras">
+          <div><b id="totReg" style="color:var(--verde)">0</b><span>registrados</span></div>
+          <div><b id="totPend" style="color:var(--naranja)">0</b><span>pendientes</span></div>
+          <div><b id="totEst">0</b><span>estudiantes</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Cumplimiento por curso <span class="sub">(clic para filtrar)</span></h2>
+        <div class="cursos" id="cursos"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filtros">
+        <div>
+          <label for="fCurso">Curso</label>
+          <select id="fCurso"><option value="">Todos los cursos</option></select>
+        </div>
+        <div>
+          <label>Estado</label>
+          <div class="seg" id="fEstado">
+            <button type="button" data-v="" class="on">Todos</button>
+            <button type="button" data-v="ok">Registrados</button>
+            <button type="button" data-v="pend">Pendientes</button>
+          </div>
+        </div>
+        <div>
+          <label for="fTexto">Buscar</label>
+          <input id="fTexto" type="search" placeholder="Nombre o cédula">
+        </div>
+        <div class="cuenta" id="cuenta"></div>
+      </div>
+      <div class="tabla">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Estudiante</th><th>Curso</th><th>Estado</th><th>F. nacimiento</th>
+            <th>Domicilio / referencia</th><th>Padre</th><th>Madre</th><th>Representante legal</th>
+            <th>Teléfono</th><th>Actualizado</th>
+          </tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ivfhbcvjngoresiihrsz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1lQZJApoffx29TraxHzswQ_7_8RWUOu";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+let datos = [];
+const filtro = { curso: "", estado: "", texto: "" };
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function ordenCurso(c){
+  if (/^GRUPO DE 3/.test(c)) return 0;
+  if (/^GRUPO DE 4/.test(c)) return 1;
+  if (/BACHILLERATO/.test(c)) return 20 + parseInt(c, 10);
+  return 2 + parseInt(c, 10);
+}
+function corto(c){
+  return c.replace(" - Paralelo A","").replace("DE BACHILLERATO, Técnico - ","BT ").replace(/GRUPO DE (\d) AÑOS/,"Grupo $1 años").replace(" DE EGB"," EGB");
+}
+function fecha(d){ if(!d) return ""; const [y,m,dd] = d.slice(0,10).split("-"); return `${dd}/${m}/${y}`; }
+function fechaHora(t){ if(!t) return ""; return new Date(t).toLocaleString("es-EC",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+
+function dona(pct, size, grosor, txt){
+  const r = (size - grosor) / 2, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
+  const col = v >= 100 ? "var(--verde)" : v >= 50 ? "#D9A400" : "var(--rojo)";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${v.toFixed(1)}% completado">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EEE6D8" stroke-width="${grosor}"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${grosor}"
+      stroke-dasharray="${c * v / 100} ${c}" stroke-linecap="${v>0 && v<100 ? "round":"butt"}" transform="rotate(-90 ${size/2} ${size/2})"/>
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, sans-serif"
+      font-weight="800" font-size="${txt}" fill="#1F1B16">${Math.round(v)}%</text></svg>`;
+}
+
+function resumen(){
+  const tot = datos.length, reg = datos.filter(d => d.registrado_en).length;
+  $("totEst").textContent = tot; $("totReg").textContent = reg; $("totPend").textContent = tot - reg;
+  $("donaGlobal").innerHTML = dona(tot ? 100 * reg / tot : 0, 170, 22, 34);
+
+  const g = {};
+  datos.forEach(d => { (g[d.curso] ??= { t: 0, r: 0 }).t++; if (d.registrado_en) g[d.curso].r++; });
+  const cursos = Object.keys(g).sort((a, b) => ordenCurso(a) - ordenCurso(b));
+
+  const sel = $("fCurso"), actual = sel.value;
+  sel.innerHTML = '<option value="">Todos los cursos</option>' + cursos.map(c => `<option value="${esc(c)}">${esc(corto(c))}</option>`).join("");
+  sel.value = actual;
+
+  $("cursos").innerHTML = cursos.map(c => {
+    const { t, r } = g[c], p = 100 * r / t, f = t - r;
+    return `<button type="button" class="curso ${filtro.curso === c ? "activo" : ""}" data-c="${esc(c)}">
+      ${dona(p, 58, 9, 14)}
+      <div><div class="n">${esc(corto(c))}</div><div class="d">${r} de ${t}</div>
+      ${f ? `<div class="falta">Faltan ${f}</div>` : `<div class="ok">Completo</div>`}</div></button>`;
+  }).join("");
+  document.querySelectorAll(".curso").forEach(b => b.addEventListener("click", () => {
+    filtro.curso = filtro.curso === b.dataset.c ? "" : b.dataset.c;
+    $("fCurso").value = filtro.curso; render();
+  }));
+}
+
+function filtrados(){
+  const t = filtro.texto.trim().toUpperCase();
+  return datos.filter(d =>
+    (!filtro.curso || d.curso === filtro.curso) &&
+    (!filtro.estado || (filtro.estado === "ok" ? !!d.registrado_en : !d.registrado_en)) &&
+    (!t || d.nombres.includes(t) || d.cedula.includes(t))
+  ).sort((a, b) => ordenCurso(a.curso) - ordenCurso(b.curso) || a.nombres.localeCompare(b.nombres));
+}
+
+function repr(d){
+  if (!d.representante_tipo) return "";
+  const tipo = { PADRE: "Padre", MADRE: "Madre", OTRO: "Otro" }[d.representante_tipo] || d.representante_tipo;
+  const par = d.representante_tipo === "OTRO" && d.representante_parentesco ? ` (${esc(d.representante_parentesco)})` : "";
+  return `${esc(d.representante_nombre)}<div class="sub">${tipo}${par}</div>`;
+}
+
+function render(){
+  resumen();
+  const lista = filtrados();
+  const reg = lista.filter(d => d.registrado_en).length;
+  $("cuenta").textContent = `${lista.length} estudiantes · ${reg} registrados · ${lista.length - reg} pendientes`;
+  $("filas").innerHTML = lista.length ? lista.map((d, i) => `
+    <tr class="${d.registrado_en ? "" : "pend"}">
+      <td class="num">${i + 1}</td>
+      <td><b>${esc(d.nombres)}</b><div class="sub">${esc(d.cedula)}</div></td>
+      <td>${esc(corto(d.curso))}</td>
+      <td>${d.registrado_en ? '<span class="badge b-ok">Registrado</span>' : '<span class="badge b-pend">Pendiente</span>'}</td>
+      <td>${fecha(d.fecha_nacimiento)}</td>
+      <td>${esc(d.domicilio_referencia)}</td>
+      <td>${esc(d.nombre_padre)}</td>
+      <td>${esc(d.nombre_madre)}</td>
+      <td>${repr(d)}</td>
+      <td>${esc(d.telefono_representante)}</td>
+      <td class="sub">${fechaHora(d.actualizado_en)}</td>
+    </tr>`).join("") : `<tr><td colspan="11" class="vacio">No hay estudiantes con estos filtros.</td></tr>`;
+}
+
+async function cargar(){
+  const b = $("btnRefrescar"); b.disabled = true; b.innerHTML = '<span class="spin dark"></span>Cargando';
+  const { data, error } = await sb.rpc("ue_panel_datos");
+  b.disabled = false; b.textContent = "Actualizar";
+  if (error){
+    if (error.code === "42501"){ await sb.auth.signOut(); mostrarLogin("Su cuenta no tiene acceso a este panel."); return; }
+    alert("No se pudieron cargar los datos: " + error.message); return;
+  }
+  datos = data || []; render();
+}
+
+function mostrarLogin(m){ $("app").style.display = "none"; $("login").style.display = "block"; $("msgLogin").textContent = m || ""; $("msgLogin").className = "msg err"; }
+function mostrarApp(user){ $("login").style.display = "none"; $("app").style.display = "block"; $("usuario").textContent = "Sesión: " + user.email; cargar(); }
+
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = $("btnLogin"); b.disabled = true; b.innerHTML = '<span class="spin"></span>Ingresando'; $("msgLogin").textContent = "";
+  const { data, error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("clave").value });
+  b.disabled = false; b.textContent = "Ingresar"; $("clave").value = "";
+  if (error) return mostrarLogin("Correo o contraseña incorrectos.");
+  mostrarApp(data.user);
+});
+$("btnSalir").addEventListener("click", async () => { await sb.auth.signOut(); datos = []; mostrarLogin(""); });
+$("btnRefrescar").addEventListener("click", cargar);
+$("fCurso").addEventListener("change", e => { filtro.curso = e.target.value; render(); });
+$("fTexto").addEventListener("input", e => { filtro.texto = e.target.value; render(); });
+document.querySelectorAll("#fEstado button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#fEstado button").forEach(x => x.classList.toggle("on", x === b));
+  filtro.estado = b.dataset.v; render();
+}));
+
+$("btnCsv").addEventListener("click", () => {
+  const cols = ["curso","cedula","nombres","estado","fecha_nacimiento","domicilio_referencia","nombre_padre","nombre_madre",
+    "representante_tipo","representante_nombre","representante_parentesco","telefono_representante","actualizado_en"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const filas = filtrados().map(d => cols.map(c => q(c === "estado" ? (d.registrado_en ? "REGISTRADO" : "PENDIENTE")
+    : c === "actualizado_en" ? fechaHora(d.actualizado_en) : c === "fecha_nacimiento" ? fecha(d.fecha_nacimiento) : d[c])).join(";"));
+  const blob = new Blob(["﻿" + [cols.join(";"), ...filas].join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  const nom = (filtro.curso ? corto(filtro.curso) : "todos") + (filtro.estado === "pend" ? " pendientes" : filtro.estado === "ok" ? " registrados" : "");
+  a.href = URL.createObjectURL(blob); a.download = `registro UE JFGH - ${nom}.csv`.replace(/[^\p{L}\p{N} ._-]/gu, ""); a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+sb.auth.getSession().then(({ data }) => data.session ? mostrarApp(data.session.user) : mostrarLogin(""));
+</script>
+</body>
+</html>
